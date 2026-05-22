@@ -724,11 +724,19 @@ cores = ["#e74c3c","#3498db","#2ecc71","#f39c12"]
 for c in range(k):
     sub = df_cl[df_cl["cluster"] == c].sample(n=min(2000, len(df_cl[df_cl["cluster"]==c])))
     plt.scatter(sub["social_media_hours"], sub["study_hours"],
-                c=cores[c], label=nomes_cl.get(c, f"Cluster {c}"), alpha=0.4, s=12)
+                c=cores[c], label=nomes_cl.get(c, f"Cluster {c}"), alpha=0.3, s=10)
+    # Destacar centroide
+    plt.scatter(cent.loc[c, "social_media_hours"],
+                cent.loc[c, "study_hours"],
+                c=cores[c], edgecolors="black", linewidths=2, s=250,
+                marker="X", zorder=10)
+    plt.text(cent.loc[c, "social_media_hours"] + 0.3,
+             cent.loc[c, "study_hours"],
+             nomes_cl.get(c, f"Cluster {c}"), fontsize=9, fontweight="bold",
+             bbox=dict(boxstyle="round,pad=0.2", facecolor="white", alpha=0.8))
 plt.xlabel("Horas Redes Sociais")
 plt.ylabel("Horas Estudo")
-plt.title("Clusters: Redes vs Estudo (habits)")
-plt.legend(fontsize=8)
+plt.title("Clusters: Redes vs Estudo (habits) — Centroides destacados")
 plt.tight_layout()
 plt.savefig(f"{OUT}/cluster_scatter.png", dpi=150)
 plt.show()
